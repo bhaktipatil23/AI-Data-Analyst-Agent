@@ -1,9 +1,10 @@
 import logging
-from openai import OpenAI
-from app.core.config import OPENAI_API_KEY
+from google import genai
+from google.genai import types
+from app.core.config import GEMINI_API_KEY
 
 logger = logging.getLogger(__name__)
-client = OpenAI(api_key=OPENAI_API_KEY)
+client = genai.Client(api_key=GEMINI_API_KEY)
 
 def get_intent(user_query: str, schema_json: str) -> str:
     logger.info(f"[INTENT AGENT] Analyzing query: {user_query}")
@@ -14,12 +15,11 @@ User Query: {user_query}
 
 Return the intent and what data they want to retrieve."""
     
-    response = client.chat.completions.create(
-        model="gpt-4o-mini",
-        messages=[{"role": "user", "content": prompt}],
-        temperature=0
+    response = client.models.generate_content(
+        model='gemini-1.5-flash',
+        contents=prompt
     )
     
-    intent = response.choices[0].message.content
+    intent = response.text
     logger.info(f"[INTENT AGENT] Intent: {intent}")
     return intent
