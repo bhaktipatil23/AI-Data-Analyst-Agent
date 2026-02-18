@@ -2,6 +2,7 @@ from fastapi import APIRouter, HTTPException
 from app.schemas.request_schema import QueryRequest
 from app.schemas.response_schema import QueryResponse
 from app.langgraph_workflow.graph_builder import run_workflow
+from app.database.schema_reader import get_schema
 import logging
 
 logger = logging.getLogger(__name__)
@@ -13,7 +14,8 @@ def run_query(request: QueryRequest):
     logger.info(f"User Input: {request.user_input}")
     
     try:
-        schema_json = '{"tables": ["sales"], "columns": ["month", "revenue"]}'
+        # Fetch schema from database
+        schema_json = get_schema()
         logger.info(f"Schema JSON: {schema_json}")
         
         logger.info("Starting workflow execution...")

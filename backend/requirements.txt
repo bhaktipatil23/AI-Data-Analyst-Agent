@@ -8,4 +8,4 @@ numpy
 python-dotenv
 langchain
 langgraph
-google-genai
+requests

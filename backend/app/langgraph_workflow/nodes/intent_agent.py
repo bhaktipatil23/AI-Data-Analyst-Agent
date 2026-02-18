@@ -1,10 +1,8 @@
 import logging
-from google import genai
-from google.genai import types
-from app.core.config import GEMINI_API_KEY
+import requests
+from app.core.config import OLLAMA_BASE_URL, OLLAMA_MODEL
 
 logger = logging.getLogger(__name__)
-client = genai.Client(api_key=GEMINI_API_KEY)
 
 def get_intent(user_query: str, schema_json: str) -> str:
     logger.info(f"[INTENT AGENT] Analyzing query: {user_query}")
@@ -15,11 +13,15 @@ User Query: {user_query}
 
 Return the intent and what data they want to retrieve."""
     
-    response = client.models.generate_content(
-        model='gemini-1.5-flash',
-        contents=prompt
+    response = requests.post(
+        f"{OLLAMA_BASE_URL}/api/generate",
+        json={
+            "model": OLLAMA_MODEL,
+            "prompt": prompt,
+            "stream": False
+        }
     )
     
-    intent = response.text
+    intent = response.json()["response"]
     logger.info(f"[INTENT AGENT] Intent: {intent}")
     return intent

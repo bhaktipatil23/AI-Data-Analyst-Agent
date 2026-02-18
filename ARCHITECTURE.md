@@ -71,15 +71,15 @@ File: backend/app/langgraph_workflow/nodes/intent_agent.py
 
 Input: User query + Database schema
 Process: 
-  - Calls OpenAI GPT-4o-mini
+  - Calls  Gemini flash 2.5 flash
   - Analyzes what user wants
   - Determines query intent
 Output: Intent description (e.g., "User wants to retrieve all categories")
 ```
 
 **LangChain/OpenAI Integration:**
-- Uses OpenAI Python SDK
-- Sends prompt to GPT-4o-mini
+- Uses Gemini Python SDK
+- Sends prompt toGemini flash 2.5 flash
 - Gets natural language understanding of query
 
 ---
@@ -90,14 +90,14 @@ File: backend/app/langgraph_workflow/nodes/sql_generator.py
 
 Input: Intent + Database schema
 Process:
-  - Calls OpenAI GPT-4o-mini
+  - Calls Gemini flash 2.5 flash
   - Converts intent to SQL query
   - Uses schema to ensure valid table/column names
 Output: SQL query (e.g., "SELECT DISTINCT category FROM products")
 ```
 
 **LangChain/OpenAI Integration:**
-- Uses OpenAI to generate SQL from natural language
+- Uses Gemini to generate SQL from natural language
 - Schema-aware generation
 
 ---
@@ -263,7 +263,7 @@ User Query
 
 1. **FastAPI:** REST API framework
 2. **LangGraph:** Workflow orchestration
-3. **OpenAI GPT-4o-mini:** Natural language processing
+3. **Gemini flash 2.5 flash**:Natural language processing
 4. **SQLAlchemy:** Database ORM
 5. **MySQL:** Data storage
 6. **React:** Frontend UI

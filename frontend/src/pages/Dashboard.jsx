@@ -34,7 +34,7 @@ export default function Dashboard() {
       {loading && <p>Loading...</p>}
       {error && <p style={{ color: 'red' }}>Error: {error}</p>}
       <InsightCard insight={insight} />
-      <ChartView chartConfig={chartConfig} />
+      <ChartView chartConfig={chartConfig} data={data} />
       <DataTable data={data} />
     </div>
   );

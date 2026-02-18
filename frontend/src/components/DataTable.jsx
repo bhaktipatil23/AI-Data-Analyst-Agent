@@ -1,4 +1,5 @@
 import React from 'react';
+import './DataTable.css';
 
 export default function DataTable({ data }) {
   if (!data || data.length === 0) return null;
@@ -6,26 +7,28 @@ export default function DataTable({ data }) {
   const columns = Object.keys(data[0]);
 
   return (
-    <div className="data-table">
-      <h3>Results</h3>
-      <table>
-        <thead>
-          <tr>
-            {columns.map((col) => (
-              <th key={col}>{col}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {data.map((row, idx) => (
-            <tr key={idx}>
+    <div className="data-table-container">
+      <h3>Results ({data.length} records)</h3>
+      <div className="table-wrapper">
+        <table className="data-table">
+          <thead>
+            <tr>
               {columns.map((col) => (
-                <td key={col}>{row[col]}</td>
+                <th key={col}>{col}</th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {data.map((row, idx) => (
+              <tr key={idx}>
+                {columns.map((col) => (
+                  <td key={col}>{row[col]}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

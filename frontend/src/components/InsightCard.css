@@ -1,0 +1,19 @@
+.insight-card {
+  margin: 20px 0;
+  padding: 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.insight-card h3 {
+  margin: 0 0 10px 0;
+  font-size: 18px;
+}
+
+.insight-card p {
+  margin: 0;
+  line-height: 1.6;
+  font-size: 15px;
+}
