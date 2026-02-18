@@ -1,0 +1,243 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@400;600;700;800&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:        #f4f5f7;
+  --surface:   #ffffff;
+  --surface2:  #f9fafb;
+  --border:    #e3e6ec;
+  --border-hi: #c8cdd8;
+  --accent:    #2563eb;
+  --accent-lt: #eff4ff;
+  --accent-md: #bfcfff;
+  --text:      #111827;
+  --muted:     #6b7280;
+  --danger:    #dc2626;
+  --danger-lt: #fef2f2;
+  --font-head: 'Syne', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --radius:    10px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* ─────────────────────────────────────
+   Dashboard wrapper
+───────────────────────────────────── */
+.dashboard {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-head);
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 40px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ─────────────────────────────────────
+   Heading
+───────────────────────────────────── */
+.dashboard h1 {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--text);
+}
+
+/* ─────────────────────────────────────
+   Loading & error
+───────────────────────────────────── */
+.dashboard > p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  border: 1px solid;
+  animation: fadeSlideIn 0.25s ease;
+}
+
+.dashboard > p:not([style]) {
+  background: var(--accent-lt);
+  border-color: var(--accent-md);
+  color: var(--accent);
+}
+
+.dashboard > p[style] {
+  background: var(--danger-lt) !important;
+  border-color: #fecaca !important;
+  color: var(--danger) !important;
+}
+
+/* ─────────────────────────────────────
+   Query form
+───────────────────────────────────── */
+.dashboard form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dashboard form input[type="text"] {
+  flex: 1;
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 13px 18px;
+  font-family: var(--font-head);
+  font-size: 15px;
+  line-height: 1.5;
+  outline: none;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+
+.dashboard form input[type="text"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12), var(--shadow-sm);
+}
+
+.dashboard form input[type="text"]::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+.dashboard form button[type="submit"] {
+  flex-shrink: 0;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 13px 24px;
+  font-family: var(--font-head);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+  transition: background 0.18s, box-shadow 0.18s, transform 0.1s;
+}
+
+.dashboard form button[type="submit"]:hover {
+  background: #1d4ed8;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+  transform: translateY(-1px);
+}
+
+.dashboard form button[type="submit"]:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 4px rgba(37, 99, 235, 0.2);
+}
+
+.dashboard form button[type="submit"]:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ─────────────────────────────────────
+   Empty state
+───────────────────────────────────── */
+.dashboard-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 72px 24px;
+  text-align: center;
+  border: 1.5px dashed var(--border-hi);
+  border-radius: var(--radius);
+  color: var(--muted);
+  background: var(--surface);
+}
+
+.dashboard-empty-icon {
+  font-size: 30px;
+  opacity: 0.35;
+}
+
+.dashboard-empty p {
+  font-size: 14px;
+  line-height: 1.6;
+  border: none !important;
+  background: none !important;
+  padding: 0 !important;
+  animation: none !important;
+  color: var(--muted) !important;
+}
+
+.dashboard-empty p strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* ─────────────────────────────────────
+   Result cards (InsightCard, ChartView, DataTable)
+───────────────────────────────────── */
+.dashboard .insight-card,
+.dashboard .chart-view,
+.dashboard .data-table {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s, border-color 0.2s;
+  animation: fadeSlideIn 0.35s ease;
+}
+
+.dashboard .insight-card:hover,
+.dashboard .chart-view:hover,
+.dashboard .data-table:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-hi);
+}
+
+/* ─────────────────────────────────────
+   Animations
+───────────────────────────────────── */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─────────────────────────────────────
+   Responsive
+───────────────────────────────────── */
+@media (max-width: 640px) {
+  .dashboard {
+    padding: 28px 20px 60px;
+    gap: 20px;
+  }
+
+  .dashboard h1 {
+    font-size: 20px;
+  }
+
+  .dashboard form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dashboard form button[type="submit"] {
+    width: 100%;
+  }
+}
