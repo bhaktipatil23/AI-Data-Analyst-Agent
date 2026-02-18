@@ -27,11 +27,59 @@ export default function ChartView({ chartConfig, data }) {
       console.log('Chart keys - x:', xKey, 'y:', yKey);
       console.log('Sample data:', data[0]);
 
-      // Extract and convert data to numbers
+      const chartType = chartConfig.type.toLowerCase();
+
+      // For pie chart with single column (just categories), count occurrences
+      if (chartType === 'pie' && xKey === yKey) {
+        // Count frequency of each category
+        const counts = {};
+        data.forEach(row => {
+          const val = row[xKey];
+          counts[val] = (counts[val] || 0) + 1;
+        });
+
+        const labels = Object.keys(counts);
+        const values = Object.values(counts);
+
+        console.log('Pie chart labels:', labels);
+        console.log('Pie chart values:', values);
+
+        const chartData = {
+          labels: labels,
+          datasets: [{
+            label: xKey,
+            data: values,
+            backgroundColor: [
+              'rgba(75, 192, 192, 0.6)',
+              'rgba(54, 162, 235, 0.6)',
+              'rgba(255, 206, 86, 0.6)',
+              'rgba(255, 99, 132, 0.6)',
+              'rgba(153, 102, 255, 0.6)',
+              'rgba(255, 159, 64, 0.6)',
+              'rgba(201, 203, 207, 0.6)',
+              'rgba(255, 99, 71, 0.6)',
+            ],
+            borderColor: 'white',
+            borderWidth: 2,
+          }]
+        };
+
+        const options = {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: true, position: 'right' },
+            title: { display: true, text: `Distribution of ${xKey}` }
+          }
+        };
+
+        return <Pie data={chartData} options={options} />;
+      }
+
+      // For bar/line charts
       const labels = data.map(row => String(row[xKey]));
       const values = data.map(row => {
         const val = row[yKey];
-        // Convert to number if it's a string
         return typeof val === 'string' ? parseFloat(val) || 0 : Number(val) || 0;
       });
 
@@ -77,13 +125,9 @@ export default function ChartView({ chartConfig, data }) {
         }
       };
 
-      console.log('Rendering chart type:', chartConfig.type);
+      console.log('Rendering chart type:', chartType);
 
-      // Force bar chart for now to test
-      const chartType = chartConfig.type.toLowerCase();
-      
       if (chartType === 'table' || chartType === 'none') {
-        // If backend says table, still try to render a bar chart
         return <Bar data={chartData} options={options} />;
       }
 
@@ -95,7 +139,7 @@ export default function ChartView({ chartConfig, data }) {
         case 'pie':
           return <Pie data={chartData} options={options} />;
         default:
-          return <Bar data={chartData} options={options} />;  // Default to bar chart
+          return <Bar data={chartData} options={options} />;
       }
     } catch (error) {
       console.error('Chart rendering error:', error);

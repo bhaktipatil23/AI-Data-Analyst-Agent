@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException
 from app.schemas.request_schema import QueryRequest
 from app.schemas.response_schema import QueryResponse
-from app.langgraph_workflow.graph_builder import run_workflow
+from app.langchain_workflow.chain_builder import run_workflow
 from app.database.schema_reader import get_schema
 import logging
 

@@ -4,18 +4,19 @@ An intelligent data analysis system that uses AI to convert natural language que
 
 ## Architecture
 
-- **Frontend:** React + Vite + Axios
-- **Backend:** FastAPI + LangGraph + OpenAI
+- **Frontend:** React + Vite + Axios + Chart.js
+- **Backend:** FastAPI + LangChain
 - **Database:** MySQL
-- **AI:** GPT-4o-mini for intent analysis, SQL generation, and insights
+- **AI:** Ollama (Llama3) - FREE local LLM
 
 ## Features
 
 - Natural language to SQL conversion
-- Automatic data visualization
+- Automatic data visualization (Bar, Line, Pie charts)
 - AI-powered insights generation
 - Real-time query execution
-- Interactive dashboard
+- Interactive dashboard with Excel-like tables
+- **100% FREE** - No API costs (uses local Ollama)
 
 ## Setup Instructions
 
@@ -24,7 +25,27 @@ An intelligent data analysis system that uses AI to convert natural language que
 - Python 3.12+
 - Node.js 18+
 - MySQL 8.0+
-- OpenAI API key with credits
+- Ollama (for local AI)
+
+### Ollama Setup
+
+1. Install Ollama:
+```bash
+# Windows
+winget install Ollama.Ollama
+
+# Or download from: https://ollama.com/download
+```
+
+2. Pull Llama3 model:
+```bash
+ollama pull llama3
+```
+
+3. Verify installation:
+```bash
+ollama list
+```
 
 ### Backend Setup
 
@@ -44,7 +65,7 @@ cp ../.env.example ../.env
 ```
 
 4. Edit `.env` and add your credentials:
-- OpenAI API key
+- Ollama settings (default: http://localhost:11434)
 - MySQL database connection string
 
 5. Run the backend:
@@ -64,12 +85,7 @@ cd frontend
 npm install
 ```
 
-3. Create `.env` file:
-```bash
-echo "VITE_BACKEND_URL=http://localhost:8000" > .env
-```
-
-4. Run the frontend:
+3. Run the frontend:
 ```bash
 npm run dev
 ```
@@ -81,92 +97,67 @@ npm run dev
 CREATE DATABASE ai_data_agent_db;
 ```
 
-2. Create sample tables (example):
-```sql
-CREATE TABLE products (
-    id INT PRIMARY KEY,
-    name VARCHAR(255),
-    category VARCHAR(100),
-    price DECIMAL(10,2)
-);
-
-CREATE TABLE sales (
-    id INT PRIMARY KEY,
-    month VARCHAR(50),
-    revenue DECIMAL(10,2)
-);
-```
+2. Import your data or create sample tables
 
 ## Usage
 
 1. Open browser at `http://localhost:3000`
-2. Enter natural language query (e.g., "What are the categories?")
+2. Enter natural language query (e.g., "Show me revenue by country")
 3. Click "Analyze"
-4. View results, charts, and AI insights
-
-## Project Structure
-
-```
-AI-Data-Analyst-Agent/
-├── backend/
-│   ├── app/
-│   │   ├── api/              # API routes
-│   │   ├── core/             # Configuration
-│   │   ├── database/         # Database utilities
-│   │   ├── langgraph_workflow/  # AI workflow
-│   │   │   └── nodes/        # Workflow nodes
-│   │   ├── schemas/          # Pydantic schemas
-│   │   ├── services/         # Business logic
-│   │   └── main.py           # FastAPI app
-│   └── requirements.txt
-├── frontend/
-│   ├── src/
-│   │   ├── api/              # API client
-│   │   ├── components/       # React components
-│   │   ├── pages/            # Page components
-│   │   └── main.jsx          # Entry point
-│   ├── package.json
-│   └── vite.config.js
-├── .env.example              # Environment template
-├── .gitignore                # Git ignore rules
-└── ARCHITECTURE.md           # Detailed architecture docs
+4. View results with:
+   - AI-generated insights
+   - Interactive charts (Bar/Line/Pie)
+   - Excel-like data table
 
 ## Workflow
 
 1. **User Query** → Frontend captures input
-2. **Intent Analysis** → AI understands what user wants
-3. **SQL Generation** → AI creates SQL query
+2. **Intent Analysis** → Ollama/Llama3 understands query intent
+3. **SQL Generation** → Ollama/Llama3 creates SQL query
 4. **SQL Validation** → Validates syntax and security
 5. **Database Execution** → Runs query on MySQL
 6. **Visualization** → Creates chart configuration
-7. **Insight Generation** → AI analyzes results
+7. **Insight Generation** → Ollama/Llama3 analyzes results
 8. **Response** → Returns data, chart, and insights
 
-## Environment Variables
+## Technology Stack
 
-See `.env.example` for all required variables.
+**Backend:**
+- FastAPI - REST API framework
+- LangChain - Linear agent workflow orchestration
+- Ollama - Local LLM inference
+- SQLAlchemy - Database ORM
 
-**Important:** Never commit `.env` file to Git!
+**Frontend:**
+- React - UI framework
+- Vite - Build tool
+- Chart.js - Data visualization
+- Axios - HTTP client
+
+**AI:**
+- Ollama - Local LLM server
+- Llama3 - Language model (FREE)
+
+## Benefits
+
+- ✅ **FREE** - No API costs, runs locally
+- ✅ **PRIVATE** - Data never leaves your machine
+- ✅ **FAST** - No internet latency
+- ✅ **UNLIMITED** - No rate limits or quotas
 
 ## Troubleshooting
 
-### OpenAI API Error 429
-- Add credits to your OpenAI account at https://platform.openai.com/account/billing
+### Ollama Connection Error
+- Ensure Ollama is running: `ollama list`
+- Check OLLAMA_BASE_URL in .env (default: http://localhost:11434)
 
 ### MySQL Connection Error
 - Check username, password, host, and port in DATABASE_URL
 - Ensure MySQL server is running
 
-### CORS Error
-- Verify FRONTEND_URL in backend .env matches your frontend URL
-
-## Contributing
-
-1. Fork the repository
-2. Create feature branch
-3. Commit changes
-4. Push to branch
-5. Create Pull Request
+### Charts Not Showing
+- Check browser console (F12) for errors
+- Ensure data has numeric values for Y-axis
 
 ## License
 

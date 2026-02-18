@@ -1,15 +1,16 @@
 import logging
-from app.langgraph_workflow.nodes.intent_agent import get_intent
-from app.langgraph_workflow.nodes.sql_generator import generate_sql
-from app.langgraph_workflow.nodes.sql_validator import validate_sql
-from app.langgraph_workflow.nodes.insight_agent import generate_insight
+from app.langchain_workflow.nodes.intent_agent import get_intent
+from app.langchain_workflow.nodes.sql_generator import generate_sql
+from app.langchain_workflow.nodes.sql_validator import validate_sql
+from app.langchain_workflow.nodes.insight_agent import generate_insight
 from app.services.data_processing import process_data
 from app.services.visualization_formatter import format_chart
 
 logger = logging.getLogger(__name__)
 
 def run_workflow(user_query: str, schema_json: str):
-    logger.info("[WORKFLOW] Starting workflow execution")
+    """Linear workflow using LangChain - Sequential agent execution"""
+    logger.info("[WORKFLOW] Starting LangChain workflow execution")
     logger.info(f"[WORKFLOW] Input - User Query: {user_query}")
     logger.info(f"[WORKFLOW] Input - Schema: {schema_json}")
     
@@ -45,6 +46,6 @@ def run_workflow(user_query: str, schema_json: str):
     
     logger.info(f"[WORKFLOW] Result - Data rows: {len(result['data_table'])}")
     logger.info(f"[WORKFLOW] Result - Chart type: {result['chart_config']['type']}")
-    logger.info(f"[WORKFLOW] Workflow execution completed successfully")
+    logger.info(f"[WORKFLOW] LangChain workflow completed successfully")
     
     return result

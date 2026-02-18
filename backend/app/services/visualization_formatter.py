@@ -12,29 +12,32 @@ def format_chart(data: list) -> dict:
     
     # Determine chart type based on data
     if len(columns) == 1:
-        # Single column - pie chart
+        # Single column - pie chart for categories
         chart_config = {
             "type": "pie",
             "x": columns[0],
             "y": columns[0]
         }
     elif len(columns) == 2:
-        # Two columns - check if numeric for bar/line
+        # Two columns - check data type
         first_val = data[0][columns[1]]
-        if isinstance(first_val, (int, float)):
+        
+        # If second column is numeric, use bar chart
+        if isinstance(first_val, (int, float)) or (isinstance(first_val, str) and first_val.replace('.','',1).isdigit()):
             chart_config = {
                 "type": "bar",
                 "x": columns[0],
                 "y": columns[1]
             }
         else:
+            # Non-numeric, use pie chart
             chart_config = {
-                "type": "bar",
+                "type": "pie",
                 "x": columns[0],
-                "y": columns[1]
+                "y": columns[0]
             }
     else:
-        # Multiple columns - use first two for chart
+        # Multiple columns - use first two for bar chart
         chart_config = {
             "type": "bar",
             "x": columns[0],
