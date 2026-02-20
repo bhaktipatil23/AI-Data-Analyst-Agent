@@ -1,42 +1,49 @@
-import logging
-import requests
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+from app.langchain_workflow.llm import llm
 import re
-from app.core.config import OLLAMA_BASE_URL, OLLAMA_MODEL
+import logging
 
 logger = logging.getLogger(__name__)
 
 def generate_sql(intent: str, schema_json: str) -> str:
-    logger.info(f"[SQL GENERATOR] Generating SQL for intent")
-    
-    prompt = f"""Generate a SQL query based on this intent and schema.
-Schema: {schema_json}
-Intent: {intent}
 
-IMPORTANT: 
-- Wrap table names in backticks (`) if they contain special characters like hyphens.
-- Return ONLY the SQL query without any markdown formatting or code blocks.
-- Do not include ``` or any other formatting."""
+    prompt = ChatPromptTemplate.from_template("""
+    Generate a SQL query.
+
+    Schema:
+    {schema}
+
+    Intent:
+    {intent}
+
+    Rules:
+    - Return ONLY raw SQL
+    - No markdown
+    - No explanation
+    - Wrap table names with hyphens in backticks
+    """)
+
+    chain = prompt | llm | StrOutputParser()
+
+    sql = chain.invoke({
+        "schema": schema_json,
+        "intent": intent
+    }).strip()
     
-    response = requests.post(
-        f"{OLLAMA_BASE_URL}/api/generate",
-        json={
-            "model": OLLAMA_MODEL,
-            "prompt": prompt,
-            "stream": False
-        }
-    )
+    logger.info(f"[SQL GENERATOR] Raw SQL from LLM: {sql}")
     
-    sql = response.json()["response"].strip()
-    
-    # Remove markdown code blocks
+    # Remove markdown code blocks if present
     sql = re.sub(r'^```\w*\n?', '', sql)
     sql = re.sub(r'\n?```$', '', sql)
     sql = sql.strip()
     
+    logger.info(f"[SQL GENERATOR] After markdown removal: {sql}")
+    
     # Auto-fix: Add backticks to table names with hyphens
     if '-' in sql and '`' not in sql:
-        sql = re.sub(r'FROM\s+([\w-]+)', r'FROM `\1`', sql)
-        sql = re.sub(r'JOIN\s+([\w-]+)', r'JOIN `\1`', sql)
+        sql = re.sub(r'FROM\s+([\w-]+)', r'FROM `\1`', sql, flags=re.IGNORECASE)
+        sql = re.sub(r'JOIN\s+([\w-]+)', r'JOIN `\1`', sql, flags=re.IGNORECASE)
+        logger.info(f"[SQL GENERATOR] After backtick fix: {sql}")
     
-    logger.info(f"[SQL GENERATOR] Generated SQL: {sql}")
     return sql
